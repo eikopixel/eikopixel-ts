@@ -1,0 +1,26 @@
+[package]
+name = "eikopixel-wasm"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.85"
+authors = ["Ribose Inc. <open.source@ribose.com>"]
+license = "BSD-2-Clause"
+repository = "https://github.com/eikopixel/eikopixel-ts"
+description = "wasm-bindgen bindings for eikopixel (the Eikogram Pixel Model format-free raster super-model)"
+publish = false
+
+[lib]
+name = "eikopixel_wasm"
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+# The raster super-model is the published eikopixel crate (from eikopixel/eikopixel).
+eikopixel = "0.2.0"
+# Pinned to the wasm-bindgen CLI the vendored wasm is built with.
+wasm-bindgen = "=0.2.132"
+js-sys = "0.3"
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1

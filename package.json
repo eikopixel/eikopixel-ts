@@ -1,0 +1,49 @@
+{
+  "name": "eikopixel",
+  "version": "0.1.0",
+  "description": "Eikopixel raster super-model for TypeScript — format-free pixel surfaces, colour spaces, palettes, ICC profiles and multi-frame animation, via wasm-bindgen bindings to eikopixel",
+  "type": "module",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist/",
+    "vendor/eikopixel-wasm/"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit && tsc -p tsconfig.test.json --noEmit",
+    "test": "npm run build && tsc -p tsconfig.test.json && node --test dist-test/test/*.test.js",
+    "build-wasm": "bash scripts/build-wasm.sh",
+    "prepublishOnly": "npm run build"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "license": "BSD-2-Clause",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/eikopixel/eikopixel-ts.git"
+  },
+  "keywords": [
+    "eikopixel",
+    "raster",
+    "image",
+    "pixel",
+    "surface",
+    "palette",
+    "icc",
+    "wasm",
+    "rust"
+  ],
+  "private": false,
+  "devDependencies": {
+    "@types/node": "^26.6.3",
+    "typescript": "^7.0.2"
+  }
+}
